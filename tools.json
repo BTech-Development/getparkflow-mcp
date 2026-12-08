@@ -1,0 +1,666 @@
+{
+  "toolCount": 88,
+  "limits": {
+    "readsPerMinute": 120,
+    "writesPerMinute": 30,
+    "previewMinutes": 10
+  },
+  "groups": [
+    {
+      "id": "company",
+      "tools": [
+        {
+          "name": "company_overview",
+          "title": "Company overview",
+          "description": "Enterprise: the company's locations, plan, billing and payout setup, and totals across locations.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "company_payments",
+          "title": "Company payments",
+          "description": "Enterprise: recent payments across every location this person can see.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "company_rollout",
+          "title": "Location rollout",
+          "description": "Enterprise: how far along each location's setup is.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "add_locations",
+          "title": "Add locations",
+          "description": "Enterprise owners: add one or more new locations to the company, up to the number the plan includes. Adding past that raises the monthly bill, so it's done on the ParkFlow website. Pop-up lots are free and don't count toward the plan's locations. Each location is paid to the company's Stripe account or its own. New locations start empty, with no lot map or settings. Returns a preview unless given its previewToken.",
+          "kind": "preview",
+          "destructive": false
+        },
+        {
+          "name": "update_rollout",
+          "title": "Update a location's rollout",
+          "description": "Enterprise: track a location's launch. Set its stage, mark signage or staff training done, set a target launch date or change the notes. Send only what changes.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "company_statement",
+          "title": "Company statement",
+          "description": "Enterprise: the statement across the company's locations for a period, this month so far when no dates are given. format csv returns a spreadsheet file.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "company_analytics",
+          "title": "Company analytics",
+          "description": "Enterprise: revenue and activity trends across locations, and how they compare.",
+          "kind": "read",
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "lot",
+      "tools": [
+        {
+          "name": "list_spaces",
+          "title": "Spaces and zones",
+          "description": "Every space at a place with its type (public, resident, private), on/off, accessible, EV charging, zone, notes and price overrides, plus the place's zones.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "update_space",
+          "title": "Change a space",
+          "description": "Change one space: its label, on/off, who can park (public, resident or private), accessible kind, EV charging, notes, zone, or its own hourly/day price in cents. Fields left out stay the same.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "update_spaces",
+          "title": "Change many spaces",
+          "description": "Turn many spaces on or off, or set who can park, accessible kind or EV charging for all of them at once.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "save_zone",
+          "title": "Create or change a zone",
+          "description": "Create a zone (no zoneId) or rename or recolor an existing one.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "get_lot_map",
+          "title": "Lot map",
+          "description": "The lot map as a text grid per level, with each space's label and square, counted from 0 at the top left. One level can be read at a time.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "add_lot_level",
+          "title": "Add lot levels",
+          "description": "Add one or more levels (floors) to the lot map, each an empty grid of rows by columns. Returns a preview of the changed map unless given its previewToken.",
+          "kind": "preview",
+          "destructive": false
+        },
+        {
+          "name": "rename_lot_level",
+          "title": "Rename lot levels",
+          "description": "Rename one or more levels of the lot map. Returns a preview of the changed map unless given its previewToken.",
+          "kind": "preview",
+          "destructive": true
+        },
+        {
+          "name": "resize_lot_level",
+          "title": "Resize lot levels",
+          "description": "Change how many rows and columns a level has. It won't cut off spaces (move or clear them first); lanes and other features outside the new size are dropped. Returns a preview of the changed map unless given its previewToken.",
+          "kind": "preview",
+          "destructive": true
+        },
+        {
+          "name": "remove_lot_level",
+          "title": "Remove lot levels",
+          "description": "Remove one or more levels from the lot map. Their spaces come off the map, as in the lot builder. Returns a preview of the changed map unless given its previewToken.",
+          "kind": "preview",
+          "destructive": true
+        },
+        {
+          "name": "add_space_rows",
+          "title": "Add rows of spaces",
+          "description": "Add rows of parking spaces to a level: each run starts at a square and goes right or down, labeled from a prefix (A1, A2…) or a list. Several rows can be added at once. Adding a label the lot already has off the map puts that same space back. Squares are counted from 0 at the top left. Returns a preview of the changed map unless given its previewToken.",
+          "kind": "preview",
+          "destructive": true
+        },
+        {
+          "name": "draw_lot_features",
+          "title": "Draw drive lanes, entrances and more",
+          "description": "Draw drive lanes, entrances, ramps, elevators, stairs, walls or pillars over an area of squares, replacing other features there. It won't draw over spaces; clear them first if they should go. Several areas can be drawn at once. Squares are counted from 0 at the top left. Returns a preview of the changed map unless given its previewToken.",
+          "kind": "preview",
+          "destructive": true
+        },
+        {
+          "name": "clear_lot_area",
+          "title": "Clear part of the lot map",
+          "description": "Clear areas of squares back to empty. Spaces in them come off the map, as in the lot builder. Squares are counted from 0 at the top left. Returns a preview of the changed map unless given its previewToken.",
+          "kind": "preview",
+          "destructive": true
+        },
+        {
+          "name": "move_spaces",
+          "title": "Move spaces on the map",
+          "description": "Move spaces to other squares or levels. Each keeps its label, assignments and history. Squares are counted from 0 at the top left. Returns a preview of the changed map unless given its previewToken.",
+          "kind": "preview",
+          "destructive": true
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "tools": [
+        {
+          "name": "lookup_plate",
+          "title": "Look up a plate",
+          "description": "Whether a plate is allowed to park at a place right now, and why: a pass, a resident's vehicle, a permit, or nothing. Includes flags and past reports.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "check_space",
+          "title": "Can this car park here?",
+          "description": "Whether a plate may park in a particular space right now, the same check security runs: wrong zone, wrong level, someone's assigned space, outside permit hours and so on.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "list_allowed_vehicles",
+          "title": "Vehicles allowed now",
+          "description": "Vehicles allowed to be parked at a place right now, by space: passes, residents and permit holders.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "list_reports",
+          "title": "Parking reports",
+          "description": "Reports from security and residents (blocked space, unknown car, damage) and their status, plus ones waiting for the manager's review.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "list_tows",
+          "title": "Tows",
+          "description": "Tow records at a place: the vehicle, why, and where it stands.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "review_report",
+          "title": "Review a resident's report",
+          "description": "For a resident report waiting on review: send it on to security, or decline it, with an optional note.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "resolve_report",
+          "title": "Mark a report resolved",
+          "description": "Close a parking report once it's been dealt with.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "get_settings",
+          "title": "Place settings",
+          "description": "A place's settings: visitor parking (pass lengths, pricing unit, approval, attendant mode, plate photos), residents (guest passes, limits, approval), payments (rates in cents) and profile (name, address, contact).",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "update_settings",
+          "title": "Change place settings",
+          "description": "Change some of a place's settings, by section (visitor, resident, payments, profile). Sections and fields left out stay the same. Prices are in cents. Managers only.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "get_space_rent_settings",
+          "title": "Space rent settings",
+          "description": "Monthly rent residents pay for assigned spaces: on or off, amount, grace days, when unpaid spaces are released, and autopay.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "update_space_rent_settings",
+          "title": "Change space rent",
+          "description": "Set space rent for residents' assigned spaces. amount is dollars per month; releaseDays null never releases unpaid spaces. Owner only.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "update_security_settings",
+          "title": "Security and towing settings",
+          "description": "What security sees about vehicles, whether security can record tows, whether a tow needs a report first, and whether residents can report cars (and if those need review).",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "file_report",
+          "title": "Write up a parking report",
+          "description": "Log a parking problem for a plate, like a car with no pass or in the wrong space, the way security does. The security team is notified, and it's added to the place's reports.",
+          "kind": "write",
+          "destructive": false
+        },
+        {
+          "name": "make_team_code",
+          "title": "Make a security or towing code",
+          "description": "Make a sign-up code for a security guard or a tow company at a place. They enter it in the ParkFlow app to join. Make one per person or company. Managers are invited in the portal.",
+          "kind": "write",
+          "destructive": false
+        },
+        {
+          "name": "set_team_code",
+          "title": "Turn a security or towing code off or on",
+          "description": "Turn off a security or towing code (and the account that joined with it), or turn it back on.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "contact_support",
+          "title": "Contact ParkFlow support",
+          "description": "Send ParkFlow's team a problem report or a feature idea, like the in-app Help form. Write it in the person's words; ParkFlow replies by email.",
+          "kind": "write",
+          "destructive": false
+        },
+        {
+          "name": "send_notice",
+          "title": "Email residents a notice",
+          "description": "Email every resident at a place a notice, like a closure or a towing reminder. Returns a preview unless given its previewToken.",
+          "kind": "preview",
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "tools": [
+        {
+          "name": "list_places",
+          "title": "List my places",
+          "description": "The parking places (lots, garages, communities) this person runs in ParkFlow, with their role, plan and company.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_overview",
+          "title": "Place overview",
+          "description": "Today at a place: occupancy, active passes, things waiting for the manager (approvals, permit requests, reports), and recent activity.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_setup_checklist",
+          "title": "Setup checklist",
+          "description": "What's left to finish setting up a place. Free visitor registration with no paid products satisfies pricing and payout setup.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_revenue",
+          "title": "Revenue and payouts",
+          "description": "Money at a place: revenue by kind, fees, refunds and what's been paid out. Owners only at company locations.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "list_payments",
+          "title": "Recent payments",
+          "description": "The latest 200 payments at a place (visitor parking, resident parking, permits, space rent), newest first, with refund status.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_payout_status",
+          "title": "Payout status",
+          "description": "Whether Stripe payouts are set up for a place, and anything Stripe still needs.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_plan",
+          "title": "Plan and billing",
+          "description": "The place's ParkFlow plan and billing status. Plan changes and billing happen in the portal, not here.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "list_team",
+          "title": "Team",
+          "description": "Managers, assistant managers and security at a place, and pending team invites.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_parking_links",
+          "title": "Parking links and QR",
+          "description": "The visitor parking link and QR code details for a place's signs.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_analytics",
+          "title": "Analytics",
+          "description": "Trends at a place over a period: revenue, passes, occupancy and busiest times.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_statement",
+          "title": "Statement",
+          "description": "A place's statement for a period (this month so far unless you give dates): gross, fees, refunds, the place's share and payouts. Owners only at company locations. format csv returns a spreadsheet file.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_payment",
+          "title": "Payment details",
+          "description": "One payment in full: who paid, for what, the amount, fees and any refunds.",
+          "kind": "read",
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "passes",
+      "tools": [
+        {
+          "name": "list_passes",
+          "title": "Passes",
+          "description": "Active and recent parking passes at a place: visitors, residents' guests and paid parking, with plate, space and times.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "list_resident_paid_parking",
+          "title": "Residents' paid parking",
+          "description": "Extra parking residents paid for at a place (days or months beyond their own space).",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "end_pass",
+          "title": "End a pass",
+          "description": "End an active pass now, so the car is no longer allowed to park. A pass someone paid for can only be ended by the account owner, and this never refunds: refunds are in the portal.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "end_resident_paid_parking",
+          "title": "End a resident's paid parking",
+          "description": "End extra parking a resident paid for, now, without a refund: for when it's being misused. Give the reason; it's kept with the record. Account owners only. Refunds are done in the ParkFlow portal.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "list_approvals",
+          "title": "Waiting for approval",
+          "description": "Parking requests waiting for the manager to approve or deny at a place. Approving charges the driver's card, so it's done in the ParkFlow portal (Passes), not here.",
+          "kind": "read",
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "permits",
+      "tools": [
+        {
+          "name": "list_permits",
+          "title": "Permits",
+          "description": "Permit types at a place (price, seats used, waitlist, sign-up link) and everyone holding or asking for one, with their standing: active, waiting for approval, waiting to pay, waitlisted, ending soon or ended. Pro and Enterprise.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "get_permit_settings",
+          "title": "Permit type settings",
+          "description": "Every setting of each permit type at a place, plus the zones, levels and company locations a permit can be limited to.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "save_permit_type",
+          "title": "Create or change a permit type",
+          "description": "Create a permit type (leave typeId out and give at least a name) or change one (give typeId and only the settings to change). Managers only.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "decide_permit",
+          "title": "Approve or deny a permit request",
+          "description": "Approve or deny someone waiting for a permit. Approved paid permits then wait for the person to pay.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "end_permit",
+          "title": "End a permit",
+          "description": "End someone's permit now. Its automatic renewal stops with it. This never refunds: refunds are in the portal.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "add_permit_holder",
+          "title": "Give someone a permit",
+          "description": "Add one person to a permit type. A free permit starts now; a paid one waits for them to pay unless free is true (complimentary, owner only for paid types). They're emailed when an email is given.",
+          "kind": "write",
+          "destructive": false
+        },
+        {
+          "name": "edit_permit_holder",
+          "title": "Change a permit holder's details",
+          "description": "Correct a permit holder's name, phone, ID number, plates or note, or move their last day. Fields left out stay the same.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "set_permit_price",
+          "title": "Change what a holder pays",
+          "description": "Set what one permit holder pays from their next payment: the regular price, a special price group, or a custom amount. Making it free stops their automatic renewal, since there's nothing left to charge.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "import_permit_holders",
+          "title": "Import permit holders",
+          "description": "Give a list of people the same permit type, like a spreadsheet of employees. Returns a preview unless given its previewToken.",
+          "kind": "preview",
+          "destructive": false
+        },
+        {
+          "name": "company_permits",
+          "title": "Permits across the company",
+          "description": "Enterprise: permit types, counts and people at every company location this person runs, in one view.",
+          "kind": "read",
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "popup",
+      "tools": [
+        {
+          "name": "popup_dashboard",
+          "title": "Pop-up lot now",
+          "description": "Pop-up lot: cars in now against capacity, arrivals expected, and today's sales.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "popup_activity",
+          "title": "Pop-up lot activity",
+          "description": "Pop-up lot: recent check-ins, check-outs, payments and free passes.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "popup_analytics",
+          "title": "Pop-up lot analytics",
+          "description": "Pop-up lot: sales and attendance over time, and busy hours.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "popup_settings",
+          "title": "Pop-up lot settings",
+          "description": "Pop-up lot: capacity, price, stay length, approval, plate photos and re-entry.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "popup_parking_link",
+          "title": "Pop-up lot QR and link",
+          "description": "Pop-up lot: the link and QR code drivers scan to pay.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "popup_cars",
+          "title": "Pop-up lot cars",
+          "description": "Pop-up lot: cars with a pass, and whether each has arrived, is in, or has left. Search by plate or name.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "popup_check_car",
+          "title": "Check a car in or out",
+          "description": "Pop-up lot: mark a car as arrived (check_in) or gone (check_out), by its pass id.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "popup_free_pass",
+          "title": "Give a free pass",
+          "description": "Pop-up lot: let a car park free, like staff, a vendor or a VIP. It counts toward capacity.",
+          "kind": "write",
+          "destructive": false
+        },
+        {
+          "name": "update_popup_settings",
+          "title": "Change pop-up lot settings",
+          "description": "Pop-up lot: change capacity, price, stay length, whether drivers need approval, plate photos or re-entry. Send only what changes. A new price applies to future payments.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "popup_money",
+          "title": "Pop-up lot money",
+          "description": "Pop-up lot: sales, fees and refunds, and whether Stripe payouts are set up and paying out. Read only.",
+          "kind": "read",
+          "destructive": false
+        }
+      ]
+    },
+    {
+      "id": "residents",
+      "tools": [
+        {
+          "name": "list_residents",
+          "title": "Residents",
+          "description": "Residents at a place: name, unit, contact, status (invited, active, disabled, archived), their assigned spaces with dates and vehicles, rent, and extra parking. Use search to narrow a big list.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "add_resident",
+          "title": "Add a resident",
+          "description": "Add a resident and make their invite code. Takes unit, email, phone, lease start and end dates, their space, and their plate and car. Only name and start date are required; the rest may be null. Doesn't email them. Dates are YYYY-MM-DD; endsOn null for no end. plate, vehicleMake and vehicleModel may be null.",
+          "kind": "write",
+          "destructive": false
+        },
+        {
+          "name": "export_residents",
+          "title": "Export residents",
+          "description": "Every space with who's assigned or parked in it, as a CSV file for a spreadsheet: resident, unit, plate, car and dates. Pro and Enterprise.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "new_resident_code",
+          "title": "New invite code for a resident",
+          "description": "Replace a resident's invite code, when theirs was shared or lost. The old code stops working.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "update_resident",
+          "title": "Change a resident's details",
+          "description": "Change a resident's name, unit, email or phone. Send all four; use null to clear one.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "set_resident_status",
+          "title": "Turn off or archive a resident",
+          "description": "disable stops a resident's access (they can be turned back on in the portal); archive files them away after they've moved out.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "assign_space",
+          "title": "Assign a space to a resident",
+          "description": "Give a resident a space (their first, or an extra one). Dates are YYYY-MM-DD; endsOn null for no end. plate, vehicleMake and vehicleModel may be null.",
+          "kind": "write",
+          "destructive": false
+        },
+        {
+          "name": "update_assignment",
+          "title": "Change a space assignment",
+          "description": "Change an assignment's dates or vehicle, by its assignment id. Dates are YYYY-MM-DD; endsOn null for no end. plate, vehicleMake and vehicleModel may be null.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "change_assigned_space",
+          "title": "Move a resident to another space",
+          "description": "Move an assignment to a different open space, keeping its dates and vehicle.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "give_space_to_resident",
+          "title": "Hand a space to another resident",
+          "description": "Give an assigned space to a different resident, for example when someone moves units.",
+          "kind": "write",
+          "destructive": true
+        },
+        {
+          "name": "import_residents",
+          "title": "Import residents",
+          "description": "Add many residents from CSV text with a header row. Columns: name, unit, email, phone, space, start date, end date, plate, make, model. Each needs a space unless fillOpenSpots gives them the next open resident spaces. Returns a preview unless given its previewToken. Pro and Enterprise.",
+          "kind": "preview",
+          "destructive": false
+        },
+        {
+          "name": "send_resident_invites",
+          "title": "Email resident invites",
+          "description": "Email residents their invite to join, with their code. With residentIds it emails those residents; without, everyone invited who hasn't joined. Returns a preview unless given its previewToken.",
+          "kind": "preview",
+          "destructive": false
+        },
+        {
+          "name": "list_resident_requests",
+          "title": "Resident change requests",
+          "description": "Requests residents sent: a new vehicle, a different space and so on, waiting for the manager.",
+          "kind": "read",
+          "destructive": false
+        },
+        {
+          "name": "decide_resident_request",
+          "title": "Approve or decline a resident request",
+          "description": "Approve or decline a resident's change request, with an optional note they'll see.",
+          "kind": "write",
+          "destructive": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "parkflow": {
+      "type": "http",
+      "url": "https://www.getparkflow.app/mcp"
+    }
+  }
+}

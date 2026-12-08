@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.getparkflow/parkflow",
+  "title": "getParkFlow",
+  "description": "Run getParkFlow parking from AI: lot maps, residents, permits, visitor passes and payments.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.getparkflow.app/ai",
+  "icons": [
+    {
+      "src": "https://www.getparkflow.app/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://www.getparkflow.app/apple-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.getparkflow.app/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/BTech-Development/getparkflow-mcp",
+    "source": "github"
+  }
+}
