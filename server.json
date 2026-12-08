@@ -3,7 +3,7 @@
   "name": "app.getparkflow/parkflow",
   "title": "getParkFlow",
   "description": "Run getParkFlow parking from AI: lot maps, residents, permits, visitor passes and payments.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://www.getparkflow.app/ai",
   "icons": [
     {
