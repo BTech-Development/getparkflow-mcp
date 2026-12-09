@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.getparkflow/parkflow",
   "title": "getParkFlow",
-  "description": "Run getParkFlow parking from AI: lot maps, residents, permits, visitor passes and payments.",
-  "version": "1.0.1",
+  "description": "Manage parking places, look up passes and preview lot changes with getParkFlow.",
+  "version": "2.0.0",
   "websiteUrl": "https://www.getparkflow.app/ai",
   "icons": [
     {
