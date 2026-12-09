@@ -85,6 +85,7 @@ readme = f"""<p align="center">
   <img alt="Transport: Streamable HTTP" src="https://img.shields.io/badge/transport-Streamable_HTTP-44403c">
   <img alt="Auth: OAuth 2.1" src="https://img.shields.io/badge/auth-OAuth_2.1_%2B_PKCE-44403c">
   <img alt="{count} tools" src="https://img.shields.io/badge/tools-{count}-44403c">
+  <a href="https://mcptry.com/servers/app.getparkflow/parkflow"><img alt="mcptry" src="https://mcptry.com/badge/app.getparkflow/parkflow"></a>
 </p>
 
 [getParkFlow](https://www.getparkflow.app) is parking management software for apartment communities, HOAs, garages, campuses and pop-up event lots. This hosted MCP server connects a manager's AI assistant to the places they manage. Ask which cars may park, what needs attention or how much a location collected. Build a lot map, issue a complimentary pass or prepare a resident notice. The assistant shows the proposed change and asks before saving it.
