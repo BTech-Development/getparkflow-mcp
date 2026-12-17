@@ -16,6 +16,8 @@
   <a href="https://mcptry.com/servers/app.getparkflow/parkflow"><img alt="mcptry" src="https://mcptry.com/badge/app.getparkflow/parkflow"></a>
 </p>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-btech-development-getparkflow-mcp-056a1e33/badge.svg)](https://www.tensorblock.co/mcp/servers/github-btech-development-getparkflow-mcp-056a1e33)
+
 [getParkFlow](https://www.getparkflow.app) is parking management software for apartment communities, HOAs, garages, campuses and pop-up event lots. This hosted MCP server connects a manager's AI assistant to the places they manage. Ask which cars may park, what needs attention or how much a location collected. Build a lot map, issue a complimentary pass or prepare a resident notice. The assistant shows the proposed change and asks before saving it.
 
 This repository holds the server's public documentation and registry metadata. The server itself is hosted by getParkFlow; there's nothing to install or run.
